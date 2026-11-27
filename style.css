@@ -1,0 +1,439 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'GEORGIA';
+}
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: safe center;   /* antes: center (cortaba el contenido en pantallas bajitas) */
+    min-height: 100vh;
+    overflow-x: hidden;         /* antes: overflow: hidden */
+    overflow-y: auto;           /* permite subir y bajar */
+    background-image: url('Imágenes/Fondoflor1.jpg');
+    background-size: cover;
+    background-position: center;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+
+.wrapper {
+    width: min(420px, 90vw);
+    background: transparent;
+    backdrop-filter: blur(6px);
+    border-radius: 10px;
+    color: rgb(255, 231, 221);
+    border: 2px solid rgb(255, 231, 221);
+    padding: clamp(20px, 5vw, 30px) clamp(20px, 6vw, 40px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+.wrapper h1 {
+    font-size: clamp(22px, 5vw, 30px);
+    text-align: center;
+}
+
+
+.wrapper .input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 30px 0;
+}
+
+
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    border:  2px solid rgb(255, 231, 221);
+    border-radius: 40px; 
+    font-size: clamp(15px, 4vw, 18px);
+    color: rgb(255, 231, 221);
+    color-scheme: dark;
+    padding: 20px 50px 20px 20px;
+}
+
+
+.input-box input::placeholder{
+    color: rgb(255, 231, 221);
+}
+
+
+.input-box .icons{
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: rgb(255, 231, 221);
+    pointer-events: none;
+}
+
+
+.wrapper .btn{
+    width: 100%;
+    height: 46px;
+    background: rgb(255, 231, 221);
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    font-size: 16px;
+    color: rgba(127, 12, 12, 0.863);
+    font-weight: 600;
+}
+
+
+/* ---------- mensaje de error ---------- */
+.error-msg{
+    text-align: center;
+    font-size: 13px;
+    color: #ffb3b3;
+    height: 16px;
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+.error-msg.show{
+    opacity: 1;
+}
+.shake{
+    animation: shake .45s;
+}
+@keyframes shake{
+    10%,90%{transform: translateX(-2px);}
+    20%,80%{transform: translateX(4px);}
+    30%,50%,70%{transform: translateX(-8px);}
+    40%,60%{transform: translateX(8px);}
+}
+
+
+/* ---------- pantallas y transición suave ---------- */
+.screen{
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;            /* antes: center */
+    justify-content: flex-start;        /* antes: center */
+    overflow-y: auto;                   /* NUEVO: permite subir y bajar */
+    overflow-x: hidden;                 /* NUEVO */
+    -webkit-overflow-scrolling: touch;  /* NUEVO: scroll suave en iPhone */
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.96);
+    transition: opacity .7s ease, transform .7s ease, visibility .7s;
+    z-index: 1;
+}
+.screen.active{
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* NUEVO: centra el contenido si cabe; si es más alto que la pantalla,
+   empieza desde arriba y se puede bajar hasta el final */
+.screen > *{
+    margin: auto;
+}
+
+
+/* ---------- pantalla de carga ---------- */
+#loading-screen .loader-box{
+    text-align: center;
+    color: bisque;
+}
+#loading-screen .emoji{
+    font-size: 64px;
+    display: inline-block;
+    animation: spin-bounce 1.4s ease-in-out infinite;
+}
+@keyframes spin-bounce{
+    0%,100%{transform: translateY(0) rotate(0deg);}
+    50%{transform: translateY(-14px) rotate(15deg);}
+}
+#loading-screen p{
+    margin-top: 18px;
+    letter-spacing: 2px;
+    font-size: 14px;
+    color: rgba(245, 209, 193, 0.7);
+    text-transform: uppercase;
+}
+
+
+/* ---------- pantalla del sobre ---------- */
+.envelope-wrap{
+    text-align: center;
+}
+.envelope-title{
+    font-family: 'Georgia';
+    color: bisque;
+    font-size: clamp(20px, 4vw, 32px);
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px rgba(245, 209, 193, 0.4);
+}
+.envelope{
+    position: relative;
+    width: min(360px, 80vw);
+    aspect-ratio: 3 / 2;
+    margin: 0 auto 34px;
+    cursor: pointer;
+    perspective: 900px;
+}
+.envelope-back{
+    position: absolute;
+    inset: 0;
+    /* Pon aquí tu imagen/textura del sobre si quieres (background-image) */
+    background: rgb(150, 15, 25);
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    z-index: 1;
+    overflow: hidden;
+}
+
+
+.envelope-flap{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: rgb(180, 20, 32);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.4,0,.2,1);
+    z-index: 3;
+}
+
+.envelope.open .envelope-flap{
+    transform: rotateX(180deg);
+}
+
+.envelope-seal{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f7e2c8, #d8b58f 70%);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    z-index: 4;
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.envelope.open .envelope-seal{
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.5);
+}
+
+
+.tap-open-btn{
+    padding: 12px 30px;
+    border-radius: 40px;
+    border: 2px solid rgb(245, 209, 193);
+    background: transparent;
+    color: bisque;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, transform .2s ease;
+}
+.tap-open-btn:hover{
+    background: rgb(245, 209, 193);
+    color: rgb(156, 26, 26);
+    transform: translateY(-2px);
+}
+.tap-open-btn:disabled{
+    opacity: .5;
+    cursor: default;
+    transform: none;
+}
+
+
+/* ---------- sección de cumpleaños (encabezado + carta) ---------- */
+.letter-stack{
+    width: min(700px, 92vw);
+    /* el margin lo controla ".screen > *" para poder centrar y hacer scroll */
+}
+.birthday-heading{
+    position: relative;
+    z-index: 5;
+    font-family: 'Georgia';
+    font-size: clamp(18px, 4vw, 28px);
+    text-align: center;
+    color: bisque;
+    line-height: 1.3;
+    text-shadow: 0 0 20px rgba(245, 209, 193, 0.6), 0 2px 8px rgba(0,0,0,0.6);
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+.letter-card{
+    position: relative;
+    z-index: 1;
+    background: rgba(254, 226, 228, 0.217);
+    backdrop-filter: blur(6px);
+    border: 2px solid rgba(239, 208, 208, 0.596);
+    border-radius: 14px;
+    padding: 70px 30px 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+}
+
+
+.letter-photo-frame{
+    flex: 0 0 auto;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px solid rgb(73, 7, 28);
+    background-image: url('Imágenes/IconoFoto.jpeg');
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    margin: 0 auto;
+}
+
+
+.letter-text{
+    flex: 1 1 240px;
+    text-align: left;
+    color:  #d1afa0;
+}
+
+.letter-text h3{
+    font-family: 'Georgia';
+    color:#530216;
+}
+
+
+.letter-text p{
+    margin-bottom: 14px;
+    line-height: 1.7;
+    font-size: clamp(14px, 2.2vw, 17px);
+}
+
+
+.letter-text p:first-child{
+    font-family: 'Georgia';
+    font-size: clamp(18px, 3vw, 24px);
+    margin-bottom: 20px;
+}
+
+
+/* ---------- botones next / back ---------- */
+.next-btn, .back-btn{
+    display: block;
+    margin: 30px auto 0;
+    padding: 14px 30px;
+    border-radius: 40px;
+    border: 2px solid rgb(245, 209, 193);
+    background: transparent;
+    color: bisque;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, transform .2s ease;
+}
+.next-btn:hover, .back-btn:hover{
+    background: rgb(245, 209, 193);
+    color: rgb(156, 26, 26);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- pantalla de mensaje ---------- */
+.reveal-content{
+    text-align: justify;
+    max-width: min(640px, 92vw);
+    color: bisque;
+}
+#message-screen{
+    background-image: url('Imágenes/FondoCarta.jpg');
+    background-size: cover;
+    background-position: center;
+}
+#message-screen h2{
+    font-size: clamp(20px, 4.5vw, 32px);
+    margin-bottom: 20px;
+    color: rgba(94, 3, 3, 0.9);
+}
+#message-screen p{
+    font-size: clamp(15px, 2.6vw, 19px);
+    line-height: 1.7;
+    color: rgba(148, 1, 1, 0.9);
+    margin-bottom: 18px;   
+}
+
+.back-btn{
+    color: rgba(148, 1, 1, 0.9);
+    background: transparent;
+    border: 2px solid rgba(148, 1, 1, 0.9);
+}
+.back-btn:hover{
+    color: #f7e2c8;
+    background: rgba(148, 1, 1, 0.9);
+    border: 2px solid rgba(148, 1, 1, 0.9);
+}
+
+
+/* ---------- canvas del confeti ---------- */
+#confetti-canvas{
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* ---------- barra de desplazamiento rojo vino y crema ---------- */
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(245, 239, 230, 0.85);   /* crema */
+}
+::-webkit-scrollbar-thumb {
+    background: #722f37;                      /* rojo vino */
+    border-radius: 10px;
+    border: 3px solid rgba(245, 239, 230, 0.85);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #5a232a;                      /* vino más oscuro */
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #722f37 #f5efe6;
+}
+
+
+/* ---------- ajustes responsive extra ---------- */
+@media (max-width: 420px){
+    .wrapper .input-box{
+        margin: 22px 0;
+    }
+    .next-btn, .back-btn{
+        padding: 12px 24px;
+    }
+    .letter-card{
+        padding: 60px 20px 24px;
+    }
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Happy birthday!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Georgia&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#2b0509;
+    --bg-mid:#5c0e17;
+    --accent:#f5d1c1;
+    --accent-soft:rgba(245,209,193,0.55);
+    --text:bisque;
+    --panel-border:rgb(245,209,193);
+    --btn-text:rgb(120,20,20);
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    box-sizing:border-box;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia','Cinzel',serif;}
+  html,body{height:100%;}
+  body{
+    min-height:100%;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 30% 20%, var(--bg-mid) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 80%, var(--bg-mid) 0%, transparent 55%),
+      var(--bg-deep);
+    color:var(--text);
+    position:relative;
+  }
+
+  /* starfield */
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .star{position:absolute;background:radial-gradient(circle, #fff 0%, transparent 70%);
+    border-radius:50%;animation:twinkle 3s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.2;}50%{opacity:1;}}
+
+  /* screens stack */
+  .screen{
+    position:fixed;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;visibility:hidden;
+    transform:scale(.96);
+    transition:opacity .7s ease, transform .7s ease, visibility .7s;
+    z-index:1;
+  }
+  .screen.active{opacity:1;visibility:visible;transform:scale(1);}
+
+  /* loading */
+  #loading-screen .loader-box{text-align:center;}
+  #loading-screen .emoji{font-size:64px;display:inline-block;animation:spin-bounce 1.4s ease-in-out infinite;}
+  @keyframes spin-bounce{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-14px) rotate(15deg);}
+  }
+  #loading-screen p{margin-top:18px;letter-spacing:2px;font-size:14px;color:var(--accent-soft);text-transform:uppercase;}
+
+  /* login card */
+  .wrapper{
+    width:100%;max-width:420px;
+    background:rgba(60,5,10,0.25);
+    backdrop-filter:blur(6px);
+    border-radius:14px;
+    border:2px solid var(--panel-border);
+    padding:36px 34px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  }
+  .wrapper h1{font-family:'Cinzel',serif;font-size:28px;text-align:center;margin-bottom:8px;}
+  .wrapper .sub{text-align:center;font-size:13px;color:var(--accent-soft);margin-bottom:22px;}
+  .input-box{position:relative;width:100%;margin:22px 0;}
+  .input-box input{
+    width:100%;height:50px;background:transparent;
+    border:2px solid var(--panel-border);border-radius:40px;
+    outline:none;font-size:16px;color:aliceblue;
+    padding:0 48px 0 20px;
+    color-scheme:dark;
+  }
+  .input-box input::placeholder{color:aliceblue;opacity:.85;}
+  .input-box svg{
+    position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;color:var(--accent);pointer-events:none;
+  }
+  .wrapper .btn{
+    width:100%;height:48px;margin-top:8px;
+    background:var(--accent);border:none;border-radius:40px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.25);cursor:pointer;
+    font-size:16px;color:var(--btn-text);font-weight:700;letter-spacing:.5px;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .wrapper .btn:hover{filter:brightness(1.05);transform:translateY(-1px);}
+  .wrapper .btn:active{transform:translateY(0);}
+  .error-msg{
+    text-align:center;font-size:13px;color:#ffb3b3;height:16px;margin-top:10px;
+    opacity:0;transition:opacity .3s ease;
+  }
+  .error-msg.show{opacity:1;}
+  .shake{animation:shake .45s;}
+  @keyframes shake{
+    10%,90%{transform:translateX(-2px);}
+    20%,80%{transform:translateX(4px);}
+    30%,50%,70%{transform:translateX(-8px);}
+    40%,60%{transform:translateX(8px);}
+  }
+
+  /* birthday reveal */
+  #birthday-screen .content{text-align:center;max-width:640px;}
+  #birthday-screen h1{
+    font-family:'Cinzel',serif;
+    font-size:clamp(28px,6vw,52px);
+    line-height:1.3;
+    text-shadow:0 0 24px rgba(245,209,193,0.5);
+    margin-bottom:28px;
+  }
+  #birthday-screen .next-btn{
+    padding:14px 34px;border-radius:40px;border:2px solid var(--panel-border);
+    background:transparent;color:var(--text);font-size:15px;letter-spacing:1px;
+    cursor:pointer;transition:background .25s ease, color .25s ease, transform .2s ease;
+  }
+  #birthday-screen .next-btn:hover{background:var(--accent);color:var(--btn-text);transform:translateY(-2px);}
+
+  /* message screen */
+  #message-screen .content{text-align:center;max-width:700px;}
+  #message-screen h2{
+    font-family:'Cinzel',serif;
+    font-size:clamp(22px,4.2vw,34px);
+    margin-bottom:20px;
+  }
+  #message-screen p{
+    font-size:clamp(16px,2.4vw,20px);
+    line-height:1.7;color:var(--accent-soft);
+  }
+  #message-screen .back-btn{
+    margin-top:30px;padding:10px 26px;border-radius:40px;border:2px solid var(--panel-border);
+    background:transparent;color:var(--text);cursor:pointer;font-size:14px;
+    transition:background .25s ease,color .25s ease;
+  }
+  #message-screen .back-btn:hover{background:var(--accent);color:var(--btn-text);}
+
+  #confetti-canvas{position:fixed;inset:0;z-index:2;pointer-events:none;}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- 1. Loading -->
+<div class="screen active" id="loading-screen">
+  <div class="loader-box">
+    <span class="emoji">🎂</span>
+    <p>Cargando la sorpresa…</p>
+  </div>
+</div>
+
+<!-- 2. Login -->
+<div class="screen" id="login-screen">
+  <div class="wrapper">
+    <form id="login-form" novalidate>
+      <h1>¡Feliz cumpleaños!</h1>
+      <p class="sub">Ingresa tus datos para continuar</p>
+
+      <div class="input-box">
+        <input type="text" id="name-input" placeholder="Nombre de la cumpleañera" required>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M13 9h5v2h-5zm1 4h4v2h-4z"></path>
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2M4 18V6h16v12z"></path>
+          <path d="M9 8a2 2 0 1 0 0 4 2 2 0 1 0 0-4m0 5c-1.66 0-3 1.34-3 3h6c0-1.66-1.34-3-3-3"></path>
+        </svg>
+      </div>
+
+      <div class="input-box">
+        <input type="date" id="date-input" placeholder="Ingresar fecha" required>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 5h-6V2h-2v3H5C3.35 5 2 6.35 2 8v12c0 .55.45 1 1 1h18c.55 0 1-.45 1-1V8c0-1.65-1.35-3-3-3M5 7h14c.55 0 1 .45 1 1v3.12c-.9.23-1.47.73-1.92 1.13-.51.45-.84.75-1.59.75s-1.08-.3-1.59-.75c-.59-.53-1.41-1.25-2.92-1.25s-2.32.72-2.91 1.25c-.51.45-.84.75-1.59.75s-1.08-.3-1.58-.75c-.45-.4-1.02-.9-1.91-1.13V8c0-.55.45-1 1-1ZM4 19v-5.71c.19.12.37.27.58.46.59.53 1.41 1.25 2.91 1.25s2.32-.72 2.91-1.25c.51-.45.84-.75 1.59-.75s1.08.3 1.59.75c.59.53 1.41 1.25 2.92 1.25s2.32-.72 2.92-1.25c.21-.19.39-.34.59-.46v5.72H4Z"></path>
+        </svg>
+      </div>
+
+      <button type="submit" class="btn">Aceptar</button>
+      <div class="error-msg" id="error-msg">Fecha incorrecta, ¡inténtalo de nuevo!</div>
+    </form>
+  </div>
+</div>
+
+<!-- 3. Birthday reveal -->
+<div class="screen" id="birthday-screen">
+  <div class="content">
+    <h1>¡FELIZ CUMPLEAÑOS<br>ANDREA DE LA CRUZ DEL RÍO ROJAS!</h1>
+    <button class="next-btn" id="to-message-btn">Ver mi mensaje ✨</button>
+  </div>
+</div>
+
+<!-- 4. Message -->
+<div class="screen" id="message-screen">
+  <div class="content">
+    <h2>Un mensaje para ti 💌</h2>
+    <p>
+      Aquí va tu texto grande de felicitaciones. Edítalo con todo lo que quieras decirle
+      a Andrea: recuerdos, deseos, lo que la hace especial y por qué este día merece
+      celebrarse en grande. ¡Que este nuevo año esté lleno de cosas hermosas!
+    </p>
+    <button class="back-btn" id="back-btn">← Volver</button>
+  </div>
+</div>
+
+<script>
+/* ---------- CONFIG ---------- */
+// Cambia esta fecha por la fecha de nacimiento real (formato AAAA-MM-DD)
+const SECRET_DATE = "2000-01-01";
+
+/* ---------- starfield ---------- */
+const starsContainer = document.getElementById('stars');
+const STAR_COUNT = 55;
+for (let i = 0; i < STAR_COUNT; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 1;
+  s.style.width = size + 'px';
+  s.style.height = size + 'px';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.animationDelay = (Math.random() * 3) + 's';
+  starsContainer.appendChild(s);
+}
+
+/* ---------- screen switching ---------- */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ---------- loading -> login ---------- */
+window.addEventListener('load', () => {
+  setTimeout(() => showScreen('login-screen'), 1800);
+});
+
+/* ---------- login logic ---------- */
+const form = document.getElementById('login-form');
+const dateInput = document.getElementById('date-input');
+const errorMsg = document.getElementById('error-msg');
+const wrapperCard = document.querySelector('.wrapper');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+
+  if (dateInput.value === SECRET_DATE) {
+    errorMsg.classList.remove('show');
+    showScreen('birthday-screen');
+    startConfetti();
+  } else {
+    errorMsg.classList.add('show');
+    wrapperCard.classList.remove('shake');
+    void wrapperCard.offsetWidth; // restart animation
+    wrapperCard.classList.add('shake');
+  }
+});
+
+/* ---------- navigate to message ---------- */
+document.getElementById('to-message-btn').addEventListener('click', () => {
+  stopConfetti();
+  showScreen('message-screen');
+});
+document.getElementById('back-btn').addEventListener('click', () => {
+  showScreen('birthday-screen');
+  startConfetti();
+});
+
+/* ---------- confetti ---------- */
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+let confettiPieces = [];
+let confettiRunning = false;
+let confettiRAF = null;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const colors = ['#f5d1c1', '#f7a8a8', '#ffe08a', '#ffffff', '#e88fa0'];
+
+function spawnPiece() {
+  return {
+    x: Math.random() * canvas.width,
+    y: -20,
+    size: Math.random() * 7 + 4,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    speedY: Math.random() * 2 + 2,
+    speedX: (Math.random() - 0.5) * 2,
+    rotation: Math.random() * 360,
+    rotationSpeed: (Math.random() - 0.5) * 8,
+    shape: Math.random() > 0.5 ? 'rect' : 'circle'
+  };
+}
+
+function startConfetti() {
+  if (confettiRunning) return;
+  confettiRunning = true;
+  confettiPieces = Array.from({ length: 120 }, spawnPiece);
+  animateConfetti();
+}
+
+function stopConfetti() {
+  confettiRunning = false;
+  cancelAnimationFrame(confettiRAF);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confettiPieces.forEach(p => {
+    p.y += p.speedY;
+    p.x += p.speedX;
+    p.rotation += p.rotationSpeed;
+    if (p.y > canvas.height + 20) {
+      p.y = -20;
+      p.x = Math.random() * canvas.width;
+    }
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate((p.rotation * Math.PI) / 180);
+    ctx.fillStyle = p.color;
+    if (p.shape === 'rect') {
+      ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+  if (confettiRunning) {
+    confettiRAF = requestAnimationFrame(animateConfetti);
+  }
+}
+</script>
+</body>
+</html>

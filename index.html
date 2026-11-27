@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>¡Happy birthday!</title>
+    <link rel="icon" type="image/x-icon" href="Imágenes/PastelIcono.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Pantalla de carga -->
+    <div class="screen active" id="loading-screen">
+        <div class="loader-box">
+            <span class="emoji">🎂</span>
+            <p>Cargando la sorpresa…</p>
+        </div>
+    </div>
+
+    <!-- Pantalla de login (tu wrapper original) -->
+    <div class="screen" id="login-screen">
+        <div class="wrapper">
+            <form id="login-form" action="">
+                <h1>¡Feliz cumpleaños!</h1>
+
+                <div class="input-box">
+                    <input type="text" id="name-input" placeholder="Nombre de la cumpleañera" required>
+                    <svg class="icons" xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+                     fill="currentColor" viewBox="0 0 24 24" >
+                      <path d="M13 9h5v2h-5zm1 4h4v2h-4z"></path><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2M4 18V6h16v12z"></path><path d="M9 8a2 2 0 1 0 0 4 2 2 0 1 0 0-4m0 5c-1.66 0-3 1.34-3 3h6c0-1.66-1.34-3-3-3"></path>
+                    </svg>
+                </div>
+                <div class="input-box">
+                    <input type="date" id="date-input" placeholder="Ingresar fecha" required>
+                    <svg class="icons" xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+                     fill="currentColor" viewBox="0 0 24 24" >
+                     <path d="M19 5h-6V2h-2v3H5C3.35 5 2 6.35 2 8v12c0 .55.45 1 1 1h18c.55 0 1-.45 1-1V8c0-1.65-1.35-3-3-3M5 7h14c.55 0 1 .45 1 1v3.12c-.9.23-1.47.73-1.92 1.13-.51.45-.84.75-1.59.75s-1.08-.3-1.59-.75c-.59-.53-1.41-1.25-2.92-1.25s-2.32.72-2.91 1.25c-.51.45-.84.75-1.59.75s-1.08-.3-1.58-.75c-.45-.4-1.02-.9-1.91-1.13V8c0-.55.45-1 1-1ZM4 19v-5.71c.19.12.37.27.58.46.59.53 1.41 1.25 2.91 1.25s2.32-.72 2.91-1.25c.51-.45.84-.75 1.59-.75s1.08.3 1.59.75c.59.53 1.41 1.25 2.92 1.25s2.32-.72 2.92-1.25c.21-.19.39-.34.59-.46v5.72H4Z"></path>
+                    </svg>
+                </div>
+
+                <button type="submit" class="btn">Aceptar</button>
+                <div class="error-msg" id="error-msg">Algo está mal, ¡inténtalo de nuevo!</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pantalla del sobre / carta -->
+    <div class="screen" id="envelope-screen">
+        <div class="envelope-wrap">
+            <h2 class="envelope-title">Una carta especialmente para ti</h2>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap" id="envelope-flap"></div>
+                <div class="envelope-seal"></div>
+            </div>
+
+            <button class="tap-open-btn" id="tap-open-btn">Pulsa para abrir</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de cumpleaños (encabezado + carta combinados) -->
+    <div class="screen" id="birthday-screen">
+        <div class="letter-stack">
+            <h1 class="birthday-heading">¡FELIZ CUMPLEAÑOS<br>ANDREA DE LA CRUZ DEL RÍO ROJAS!</h1>
+
+            <div class="letter-card">
+                <!-- Pon tu foto de fondo en .letter-photo-frame (background-image) -->
+                <div class="letter-photo-frame"></div>
+
+                <div class="letter-text">
+                    <h3>Para la más bonita:</h3>
+                    <p>
+                        A87. Como un par de números al azar. Como una bot cualquiera.
+                    </p>
+                    <p>
+                        Así empezó nuestro camino. 
+                    </p>
+                    <p>
+                        Nunca imaginé que aquella combinación de números y letras terminaría significando tanto para mí. Que, detrás de algo que parecía tan insignificante, encontraría a una persona que llegaría a cambiar mi vida durante ocho preciosos meses...
+                    </p>
+
+                </div>
+            </div>
+
+            <button class="next-btn" id="to-message-btn">Ver mi mensaje</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de mensaje -->
+    <div class="screen" id="message-screen">
+        <div class="reveal-content">
+            <h2>Para la más bonita 💌</h2>
+                   <p>
+                        A87. Como un par de números al azar. Como una bot cualquiera.
+                    </p>
+                    <p>
+                        Así empezó nuestro camino. 
+                    </p>
+                    <p>
+                        Nunca imaginé que aquella combinación de números y letras terminaría significando tanto para mí. Que, detrás de algo que parecía tan insignificante, encontraría a una persona que llegaría a cambiar mi vida durante ocho preciosos meses...
+                    </p>
+                   <p>
+                        Y no sabes cuánto agradezco haberte dicho "Hola" aquella vez, cuando nos vimos por primera vez, aunque estuviese la tonta de Ally pendiente de todo, jajajaja. 
+                    </p>
+                    <p>
+                        A veces desearía poder devolver el tiempo una y otra vez a ese mismo día. Revivirlo infinitas veces, aunque fuera por unos segundos, tan solo para tener la oportunidad de volver a verte por primera vez.
+                    </p>
+                    <p>
+                        ¿Quién habría imaginado que la vida nos uniría de una manera tan bonita? Que nos daría la oportunidad de conocernos, de coincidir y de descubrir lo que significaba el amor que Andrea podía entregar y todo el amor que yo tenía para darte. 
+                    </p>
+                    <p>
+                        ¿Recuerdas la primera vez que me dijiste "te amo"?
+                    </p>
+                    <p>
+                        Creo que fue uno de los días más bonitos y perfectos que pude vivir en nuestra relación. Recuerdo lo que significó para mí. Fue cuando comprendí lo importante que te habías vuelto para mí y cuánto deseaba no perderte nunca.
+                    </p>
+                    <p>
+                        Y pensar que todo esto empezó, de alguna manera, con una conversación en la que terminaste reconociendo la palabra "refri" Jsjsjs. Tan básico pero tan importante.  
+                    </p>
+                    <p>
+                        Aunque ahora las cosas sean bastante diferentes, aunque ya no hablemos y la vida nos haya llevado por caminos distintos, hay algo de lo que estoy completamente segura... 
+                    </p>
+                    <p>
+                         Jamás me he arrepentido de haberte conocido ni de todo lo que vivimos.
+                    </p>
+                    <p>
+                        Si pudiera volver al principio, a aquel día, volvería a hacer todo de nuevo. Volvería a buscarte, a conocerte y a enamorarme de ti. Aunque, si me lo permitieras, cambiaría algunas cositas...: Me acercaría a ti mucho antes, me quedaría un poquito más de tiempo y no habría dicho aquello que te dije la última vez que hablamos. 
+                    </p>
+                    <p>
+                        Pero tú siempre has tenido esa creencia de que las cosas pasan por algo, así que supongo que ha llegado el momento de empezar a creer un poquito en lo mismo. 
+                    </p>
+                    <p>
+                        Este día no es solamente importante para tí. También lo es para mí porque es el día en que nació una de las personas más importantes que he tenido la fortuna de conocer. Una persona a la que, por más que cambien las circunstancias, jamás tendré las agallas de olvidar. 
+                    </p>
+                    <p>
+                        Me siento muy agradecida por haber podido compartir contigo este año todo lo que compartimos. Por cada conversación, cada risa que nos sacábamos diciendo tonterías, como aquella vez en que hablábamos de la lluvia dorada y de que sí te beberías mi pipí JAJAJAJAJA. 
+                    </p>
+                    <p>
+                        Gracias por haber formado parte de mi vida y por permitirme formar parte de la tuya, aunque haya sido solo durante el tiempo que nos tocó. 
+                    </p>
+                    <p>
+                        Y hoy, por encima de cualquier cosa, quiero desearte un cumpleaños precioso. 
+                    </p>
+                    <p>
+                        Que disfrutes muchísimo el concierto, que sonrías hasta que te duela la cara y que tu familia te llene de tanto amor como pude haberte dado yo, y muchísimo más. Que tengas un día tan bonito como mereces y que este nuevo año de vida venga acompañado de salud, oportunidades, momentos felices y muchísimas razones para seguir haciendo aquello que tanto te gusta. Ojalá encuentres esa paz que tanto necesitabas y que la vida te sorprenda con cosas maravillosas.
+                    </p>
+                    <p>
+                        Te deseo todo lo bueno que alguien puede desearle a una persona que fue el amor de su vida. 
+                    </p>
+                    <p>
+                        Y si hay algo que espero que nunca olvides es que, independientemente de dónde estemos o de cuánto tiempo pase, me alegrará saber que estás bien, que eres feliz y que estás consiguiendo todo aquello que alguna vez soñaste. 
+                    </p>
+                    <p>
+                        Por favor, cuídate muchísimo. 
+                    </p>
+                    <p>
+                        Feliz cumpleaños. ❤️ 
+                    </p>
+                    <p>
+                        Att: Del río rojas. 
+                    </p>
+            <button class="back-btn" id="back-btn">← Volver</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
