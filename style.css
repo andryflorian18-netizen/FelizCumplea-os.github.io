@@ -326,7 +326,7 @@ body {
     margin-bottom: 14px;
     line-height: 1.7;
     font-size: clamp(14px, 2.2vw, 17px);
-    color: rgb(255, 244, 239);
+    color: rgb(255, 244, 239) !important;
 }
 
 
@@ -374,9 +374,13 @@ body {
 }
 
 #message-screen .reveal-content{
-    max-height: 100%;                 /* solo ocupa la zona del papel */
-    overflow-y: auto;                 /* el scroll pasa aquí adentro */
-    padding: 0 6px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 45px 6px 60px;     /* arriba: el texto empieza más abajo / abajo: el botón queda más arriba */
+
+    /* desvanecido arriba y abajo mientras haces scroll */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
 }
 #message-screen h2{
     font-size: clamp(20px, 4.5vw, 32px);
